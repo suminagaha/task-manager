@@ -1,0 +1,1 @@
+MERN stands for MongoDB, Express, React, and Node.js. It’s a popular full-stack JavaScript stack used to build modern web applications.

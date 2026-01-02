@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-zinc-900">
+
+  <!-- FORM -->
+  <div class="p-10">
+    <form action="/create" method="post" class="space-y-2">
+      <input
+        name="title"
+        class="block w-full rounded-md outline-none px-5 py-2 bg-zinc-800 text-white"
+        type="text"
+        placeholder="title goes here"
+        required
+      >
+
+      <textarea
+        name="details"
+        class="block w-full rounded-md px-5 py-2 resize-none bg-zinc-800 text-white"
+        placeholder="write your task details here"
+        rows="4"
+        required
+      ></textarea>
+
+      <input
+        type="submit"
+        value="Create Task"
+        class="px-5 py-2 rounded-md bg-blue-600 text-white cursor-pointer"
+      >
+    </form>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="flex gap-3 flex-wrap p-10">
+    <% if (files.length > 0) { %>
+      <% files.forEach(function(val) { %>
+
+        <div class="w-72 px-3 py-4 rounded-md bg-zinc-800">
+          <h1 class="text-white text-xl tracking-tight">
+            <%= val %>
+          </h1>
+          <a class="text-blue-500 inline-block mt-3" href="#">
+            Read more
+          </a>
+        </div>
+
+      <% }) %>
+    <% } else { %>
+      <h3 class="text-white bg-zinc-600 px-4 py-2 rounded-md">
+        No task yet
+      </h3>
+    <% } %>
+  </div>
+
+</body>
+</html>
